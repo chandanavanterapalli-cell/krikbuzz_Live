@@ -7,8 +7,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -23,13 +24,16 @@ match = {
     "status": "LIVE"
 }
 
+
 @app.get("/")
 def home():
     return {"message": "Welcome to Krikbuzz Live!"}
 
+
 @app.get("/api/match")
 def get_match():
     return match
+
 
 @app.get("/api/score")
 def get_score():
@@ -39,11 +43,13 @@ def get_score():
         "overs": match["overs"]
     }
 
+
 @app.get("/api/ball-by-ball")
 def ball_by_ball():
     return {
         "recent_balls": ["1", "4", "0", "2", "1", "6"]
     }
+
 
 @app.get("/api/predictions")
 def predictions():
@@ -51,6 +57,7 @@ def predictions():
         "prediction": "India has a good chance of winning",
         "note": "Demo prediction, not a real match forecast"
     }
+
 
 @app.get("/api/leaderboard")
 def leaderboard():
@@ -62,11 +69,13 @@ def leaderboard():
         ]
     }
 
+
 @app.get("/api/commentary")
 def commentary():
     return {
         "commentary": "India is playing an exciting innings!"
     }
+
 
 @app.get("/api/chat")
 def chat():
