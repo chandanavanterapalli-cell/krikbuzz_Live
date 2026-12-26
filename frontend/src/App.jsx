@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+const API_URL = 'https://krikbuzz-live-gb6h.onrender.com'
+
 function App() {
   const [match, setMatch] = useState(null)
   const [balls, setBalls] = useState([])
@@ -13,11 +15,11 @@ function App() {
     async function loadData() {
       try {
         const [m, b, p, l, c] = await Promise.all([
-          fetch('http://127.0.0.1:8000/api/match').then(r => r.json()),
-          fetch('http://127.0.0.1:8000/api/ball-by-ball').then(r => r.json()),
-          fetch('http://127.0.0.1:8000/api/predictions').then(r => r.json()),
-          fetch('http://127.0.0.1:8000/api/leaderboard').then(r => r.json()),
-          fetch('http://127.0.0.1:8000/api/commentary').then(r => r.json())
+          fetch(`${API_URL}/api/match`).then(r => r.json()),
+          fetch(`${API_URL}/api/ball-by-ball`).then(r => r.json()),
+          fetch(`${API_URL}/api/predictions`).then(r => r.json()),
+          fetch(`${API_URL}/api/leaderboard`).then(r => r.json()),
+          fetch(`${API_URL}/api/commentary`).then(r => r.json())
         ])
 
         setMatch(m)
