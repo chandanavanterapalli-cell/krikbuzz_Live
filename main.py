@@ -3,18 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Krikbuzz Live")
 
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://krikbuzz-live-frontend-kick.onrender.com",
     ],
-    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_origin_regex=r"https://.*\.onrender\.com",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# Match Details
 match = {
     "team1": "India",
     "team2": "Australia",
